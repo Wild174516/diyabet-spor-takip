@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diyabet & Spor Günlük Takip</title>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=C1wjEJj2Qs2lj08Zf78Rw71cqtAd01oduKJ3WyOQSrssrN3i8XNiNznyKlPvJ24iX0zPQERpgyrubp-Vyc4hgcR268oVbga7eBYF4w6CgDXQiRcm3pjKSn_iemOWYotaii08WcaEpZT-hYjT3JCC2662Cfe_EBmFiiAAL8ffjO27oQe5XP2suNAnC_YAypz5odlyCfbx0APR_2DgebBLX_BUcWKwWGQ8nmB0OUMJ8IGds78AB8dzMeoJzokhvo3XUG6OlME7lg1e9UtYK3gB_moY51thMDDuXCZ9Wc47yXaWNGXH9fOpwZVCNXwcjobngIR2CaZeVT7ODi6UZpSvEQ" charset="UTF-8"></script><style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #182033;
+      --muted: #65708a;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --danger: #dc2626;
+      --ok: #16a34a;
+      --border: #dbe2f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+    .app { max-width: 760px; margin: 0 auto; padding-bottom: 28px; }
+    .header {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(37,99,235,.25);
+    }
+    .header h1 { margin: 0 0 8px; font-size: 24px; }
+    .header p { margin: 0; opacity: .92; font-size: 14px; line-height: 1.4; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: 0 4px 14px rgba(24,32,51,.05);
+    }
+    h2 { font-size: 18px; margin: 0 0 12px; }
+    label { display: block; font-weight: bold; margin: 12px 0 6px; font-size: 14px; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { min-height: 95px; resize: vertical; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btns { display: grid; gap: 10px; margin-top: 14px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .primary { background: var(--primary); color: white; }
+    .primary:active { background: var(--primary-dark); }
+    .secondary { background: #e9eefc; color: #1e40af; }
+    .ok { background: #dcfce7; color: #166534; }
+    .danger { background: #fee2e2; color: var(--danger); }
+    .small { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 120px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #e9eefc;
+      color: #1e40af;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #fbfcff;
+    }
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      font-weight: bold;
+    }
+    .history-meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .history-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .history-actions button { font-size: 13px; padding: 10px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+    .stat strong { display: block; font-size: 18px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    @media (max-width: 520px) { .grid, .btn-row, .stat-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>Diyabet & Spor Günlük</h1>
+      <p>90 günlük şeker, beslenme ve antrenman kaydı. Veriler sadece bu cihazda saklanır.</p>
+      <span class="pill" id="dayPill">Gün 1/90</span>
+    </div>
+
+    <div class="card">
+      <h2>Günlük Kayıt</h2>
+      <div class="grid">
+        <div>
+          <label>Tarih</label>
+          <input id="date" type="date" />
+        </div>
+        <div>
+          <label>Gün</label>
+          <input id="day" type="number" min="1" max="90" value="1" />
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>Kilo (kg)</label>
+          <input id="weight" type="number" step="0.1" placeholder="70.0" />
+        </div>
+        <div>
+          <label>Sabah açlık şekeri</label>
+          <input id="fasting" type="number" placeholder="mg/dL" />
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>Gece yatarken şeker</label>
+          <input id="bedtime" type="number" placeholder="mg/dL" />
+        </div>
+        <div>
+          <label>Gece Lantus</label>
+          <input id="lantus" type="number" step="0.5" placeholder="22 ünite" />
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>Spor yaptın mı?</label>
+          <select id="workout"><option>Hayır</option><option>Evet</option></select>
+        </div>
+        <div>
+          <label>Hipoglisemi oldu mu?</label>
+          <select id="hypo"><option>Hayır</option><option>Evet</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Öğün / Karbonhidrat Hesabı İçin</h2>
+      <div class="grid">
+        <div>
+          <label>Öğün</label>
+          <select id="mealName">
+            <option>Kahvaltı</option><option>Öğle</option><option>Akşam</option><option>Spor sonrası</option><option>Ara öğün</option>
+          </select>
+        </div>
+        <div>
+          <label>Öğün öncesi şeker</label>
+          <input id="preMeal" type="number" placeholder="mg/dL" />
+        </div>
+      </div>
+      <label>Yediklerin</label>
+      <textarea id="foods" placeholder="Örn: 250 gr pilav, 200 gr tavuk, 1 kase yoğurt, 1 muz"></textarea>
+      <p class="small">Buraya ne yediğini yaz. Ben bu sohbetten tahmini karbonhidrat hesabını yaparım. Uygulama otomatik gıda tanımaz, çünkü telefonun içinde minik diyetisyen yaşamıyor.</p>
+      <div class="grid">
+        <div>
+          <label>Vurduğun NovoRapid</label>
+          <input id="novorapid" type="number" step="0.5" placeholder="Ünite" />
+        </div>
+        <div>
+          <label>2 saat sonraki şeker</label>
+          <input id="after2h" type="number" placeholder="mg/dL" />
+        </div>
+      </div>
+      <label>Not</label>
+      <textarea id="notes" placeholder="Örn: Spor vardı, halsizlik oldu, yürüyüş yaptım, tatlı yedim..."></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Rapor ve Kayıt</h2>
+      <div class="btns">
+        <button class="primary" onclick="createReport()">ChatGPT İçin Rapor Oluştur</button>
+        <button class="ok" onclick="saveDailyEntry()">Bugünü Günlüğe Kaydet</button>
+        <div class="btn-row">
+          <button class="secondary" onclick="copyReport()">Raporu Kopyala</button>
+          <button class="secondary" onclick="newDay()">Yeni Gün Aç</button>
+        </div>
+        <button class="danger" onclick="clearFormOnly()">Sadece Formu Temizle</button>
+      </div>
+      <pre id="report">Rapor burada oluşacak.</pre>
+      <p class="small">Raporu kopyalayıp bu sohbete at. Günlüğe kaydet butonu ise geçmişe dönüp bakman için kayıt arşivi oluşturur.</p>
+    </div>
+
+    <div class="card">
+      <h2>Geçmiş Kayıtlar</h2>
+      <div class="stat-grid">
+        <div class="stat"><strong id="totalEntries">0</strong><span>Toplam kayıt</span></div>
+        <div class="stat"><strong id="workoutEntries">0</strong><span>Spor yapılan gün</span></div>
+      </div>
+      <label>Kayıtlarda ara</label>
+      <input id="search" type="text" placeholder="Örn: pilav, hipo, spor, 180" oninput="renderHistory()" />
+      <div class="btns">
+        <button class="secondary" onclick="exportAllReports()">Tüm Kayıtları ChatGPT İçin Hazırla</button>
+        <button class="danger" onclick="deleteAllHistory()">Tüm Günlüğü Sil</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+<script>
+  const fields = ["date","day","weight","fasting","bedtime","lantus","workout","hypo","mealName","preMeal","foods","novorapid","after2h","notes"];
+  const STORAGE_FORM = "dst_form_v2_";
+  const STORAGE_HISTORY = "dst_history_v2";
+
+  function todayStr() {
+    const d = new Date();
+    const tzOffset = d.getTimezoneOffset() * 60000;
+    return new Date(d - tzOffset).toISOString().slice(0,10);
+  }
+  function el(id) { return document.getElementById(id); }
+  function val(id) { return el(id).value || "-"; }
+
+  function loadData() {
+    fields.forEach(id => {
+      const saved = localStorage.getItem(STORAGE_FORM + id);
+      if (saved !== null) el(id).value = saved;
+    });
+    if (!el("date").value) el("date").value = todayStr();
+    if (!el("lantus").value) el("lantus").value = "22";
+    updateDayPill();
+    renderHistory();
+  }
+  function saveFormSilent() {
+    fields.forEach(id => localStorage.setItem(STORAGE_FORM + id, el(id).value));
+    updateDayPill();
+  }
+  function getHistory() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_HISTORY) || "[]"); }
+    catch { return []; }
+  }
+  function setHistory(list) { localStorage.setItem(STORAGE_HISTORY, JSON.stringify(list)); }
+  function updateDayPill() { el("dayPill").textContent = "Gün " + (el("day").value || "1") + "/90"; }
+
+  function buildReport() {
+    return `Gün ${val("day")}/90
+Tarih: ${val("date")}
+
+Sabah açlık şekeri: ${val("fasting")}
+Kilo: ${val("weight")}
+Gece yatarken şeker: ${val("bedtime")}
+Lantus: ${val("lantus")}
+Spor: ${val("workout")}
+Hipoglisemi: ${val("hypo")}
+
+Öğün: ${val("mealName")}
+Öğün öncesi şeker: ${val("preMeal")}
+Yediklerim:
+${val("foods")}
+
+Vurduğum NovoRapid: ${val("novorapid")}
+2 saat sonraki şeker: ${val("after2h")}
+
+Not:
+${val("notes")}
+
+Buna göre karbonhidrat hesabını, tahmini insülin hesabını ve şeker/spor yorumunu yap.`;
+  }
+  function createReport() {
+    el("report").textContent = buildReport();
+    saveFormSilent();
+  }
+  async function copyReport() {
+    if (el("report").textContent === "Rapor burada oluşacak.") createReport();
+    try {
+      await navigator.clipboard.writeText(el("report").textContent);
+      alert("Rapor kopyalandı. Sohbete yapıştırabilirsin.");
+    } catch (e) { alert("Kopyalama olmadı. Raporu basılı tutup elle kopyala."); }
+  }
+  function saveDailyEntry() {
+    createReport();
+    const list = getHistory();
+    const entry = {
+      id: Date.now(),
+      date: val("date"), day: val("day"), weight: val("weight"), fasting: val("fasting"), bedtime: val("bedtime"),
+      lantus: val("lantus"), workout: val("workout"), hypo: val("hypo"), mealName: val("mealName"), preMeal: val("preMeal"),
+      foods: val("foods"), novorapid: val("novorapid"), after2h: val("after2h"), notes: val("notes"), report: el("report").textContent
+    };
+    const sameIndex = list.findIndex(x => x.date === entry.date && x.day === entry.day);
+    if (sameIndex >= 0) {
+      if (!confirm("Bu tarih ve gün için kayıt var. Üzerine yazılsın mı?")) return;
+      list[sameIndex] = entry;
+    } else list.unshift(entry);
+    setHistory(list.sort((a,b) => String(b.date).localeCompare(String(a.date)) || Number(b.day) - Number(a.day)));
+    renderHistory();
+    alert("Bugün günlüğe kaydedildi.");
+  }
+  function renderHistory() {
+    const list = getHistory();
+    const q = (el("search")?.value || "").toLowerCase();
+    const filtered = list.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q));
+    el("totalEntries").textContent = list.length;
+    el("workoutEntries").textContent = list.filter(x => x.workout === "Evet").length;
+    const box = el("historyList");
+    if (!filtered.length) { box.innerHTML = `<p class="small">Henüz kayıt yok. Bugünü kaydetmeden geçmiş oluşmaz, teknoloji bile kehanet yapamıyor.</p>`; return; }
+    box.innerHTML = filtered.map(x => `
+      <div class="history-item">
+        <div class="history-head"><span>Gün ${escapeHtml(x.day)}/90</span><span>${escapeHtml(x.date)}</span></div>
+        <div class="history-meta">Açlık: ${escapeHtml(x.fasting)} | Kilo: ${escapeHtml(x.weight)} | Spor: ${escapeHtml(x.workout)} | Hipo: ${escapeHtml(x.hypo)}</div>
+        <div class="history-meta">Öğün: ${escapeHtml(x.mealName)} | Önce: ${escapeHtml(x.preMeal)} | 2s: ${escapeHtml(x.after2h)}</div>
+        <div class="history-actions">
+          <button class="secondary" onclick="viewEntry(${x.id})">Görüntüle</button>
+          <button class="secondary" onclick="loadEntry(${x.id})">Forma Al</button>
+          <button class="danger" onclick="deleteEntry(${x.id})">Sil</button>
+        </div>
+      </div>`).join("");
+  }
+  function escapeHtml(str) { return String(str ?? "-").replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
+  function viewEntry(id) {
+    const item = getHistory().find(x => x.id === id); if (!item) return;
+    el("report").textContent = item.report;
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+  function loadEntry(id) {
+    const item = getHistory().find(x => x.id === id); if (!item) return;
+    fields.forEach(f => { if (item[f] !== undefined && item[f] !== "-") el(f).value = item[f]; else if (item[f] === "-") el(f).value = ""; });
+    el("report").textContent = item.report;
+    saveFormSilent();
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+  function deleteEntry(id) {
+    if (!confirm("Bu kayıt silinsin mi?")) return;
+    setHistory(getHistory().filter(x => x.id !== id));
+    renderHistory();
+  }
+  function deleteAllHistory() {
+    if (!confirm("Tüm geçmiş kayıtlar silinsin mi? Bu işlem geri alınmaz.")) return;
+    localStorage.removeItem(STORAGE_HISTORY);
+    renderHistory();
+  }
+  function exportAllReports() {
+    const list = getHistory();
+    if (!list.length) { alert("Henüz kayıt yok."); return; }
+    el("report").textContent = `90 günlük takip kayıtlarım aşağıda. Bunları genel olarak değerlendir: açlık şekeri, spor, hipo, kilo ve beslenme eğilimi.\n\n` + list.slice().reverse().map(x => x.report).join("\n\n--------------------\n\n");
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+  function clearFormOnly() {
+    if (!confirm("Sadece ekrandaki form temizlensin mi? Geçmiş kayıtlar silinmez.")) return;
+    fields.forEach(id => {
+      const e = el(id);
+      if (id === "date") e.value = todayStr();
+      else if (id === "day") e.value = "1";
+      else if (id === "lantus") e.value = "22";
+      else if (id === "workout" || id === "hypo") e.value = "Hayır";
+      else if (id === "mealName") e.value = "Kahvaltı";
+      else e.value = "";
+      localStorage.removeItem(STORAGE_FORM + id);
+    });
+    el("report").textContent = "Rapor burada oluşacak.";
+    saveFormSilent();
+  }
+  function newDay() {
+    const current = Number(el("day").value || 0);
+    clearMealPart();
+    el("date").value = todayStr();
+    el("day").value = Math.min(90, current + 1 || 1);
+    el("fasting").value = "";
+    el("weight").value = "";
+    el("bedtime").value = "";
+    el("workout").value = "Hayır";
+    el("hypo").value = "Hayır";
+    el("notes").value = "";
+    el("report").textContent = "Rapor burada oluşacak.";
+    saveFormSilent();
+  }
+  function clearMealPart() {
+    ["mealName","preMeal","foods","novorapid","after2h"].forEach(id => {
+      if (id === "mealName") el(id).value = "Kahvaltı"; else el(id).value = "";
+    });
+  }
+  el("day").addEventListener("input", updateDayPill);
+  fields.forEach(id => document.addEventListener("change", e => { if (e.target && e.target.id === id) saveFormSilent(); }));
+  loadData();
+</script>
+</body>
+</html>
